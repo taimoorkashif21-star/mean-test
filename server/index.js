@@ -26,10 +26,12 @@ const connectDB = async () => {
 
 const startServer = async () => {
   try {
-    await connectDB();
+    // Commented out because the server wouldn't start without db envs
+    // await connectDB();
     app.listen(PORT, () => {
       console.log(`App is listening on port ${PORT}`);
     });
+    app.use('/api', router)
   } catch (error) {
     console.error(`Error starting server: ${error.message}`);
     process.exit(1);
